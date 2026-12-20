@@ -10,6 +10,17 @@ from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
 
 
+SECURITY_HEADERS = {
+    "Cache-Control": "no-store",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Referrer-Policy": "no-referrer",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+}
+
+
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
     settings = get_settings()
@@ -33,6 +44,8 @@ def create_app() -> FastAPI:
         start = time.perf_counter()
         response = await call_next(request)
         duration_ms = (time.perf_counter() - start) * 1000
+        for header_name, header_value in SECURITY_HEADERS.items():
+            response.headers.setdefault(header_name, header_value)
         response.headers["X-Request-Id"] = request_id
         logger.info(
             "method=%s path=%s status=%s duration_ms=%.2f request_id=%s",
