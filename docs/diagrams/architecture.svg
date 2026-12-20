@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { rx: 14; ry: 14; stroke-width: 1.5; }
+      .title { fill: #f8fafc; font-size: 18px; font-weight: 600; }
+      .sub { fill: #cbd5e1; font-size: 13px; }
+      .tag { fill: #94a3b8; font-size: 12px; }
+      .label { fill: #e2e8f0; font-size: 13px; }
+      .head { fill: #f8fafc; font-size: 26px; font-weight: 700; }
+      .desc { fill: #94a3b8; font-size: 14px; }
+    </style>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#bg)"/>
+  <text x="480" y="46" text-anchor="middle" class="head">SmartBiz Architecture</text>
+  <text x="480" y="72" text-anchor="middle" class="desc">AI-Powered Business Management Platform</text>
+
+  <!-- User -->
+  <rect x="30" y="210" width="150" height="90" class="box" fill="#334155" stroke="#475569"/>
+  <text x="105" y="248" text-anchor="middle" class="title">Users</text>
+  <text x="105" y="270" text-anchor="middle" class="sub">Owner · Admin</text>
+  <text x="105" y="286" text-anchor="middle" class="sub">Staff · Mobile</text>
+
+  <!-- Frontend -->
+  <rect x="250" y="170" width="200" height="170" class="box" fill="#1e3a8a" stroke="#3b82f6"/>
+  <text x="350" y="212" text-anchor="middle" class="title">Frontend SPA</text>
+  <text x="350" y="240" text-anchor="middle" class="sub">/frontend</text>
+  <text x="350" y="268" text-anchor="middle" class="tag">React 18 · TypeScript</text>
+  <text x="350" y="286" text-anchor="middle" class="tag">Vite · Tailwind · Router</text>
+  <text x="350" y="304" text-anchor="middle" class="tag">Axios · Vitest</text>
+  <text x="350" y="326" text-anchor="middle" class="tag">Hosted on Vercel</text>
+
+  <!-- Backend -->
+  <rect x="520" y="140" width="200" height="230" class="box" fill="#14532d" stroke="#22c55e"/>
+  <text x="620" y="182" text-anchor="middle" class="title">Core Backend</text>
+  <text x="620" y="210" text-anchor="middle" class="sub">/backend</text>
+  <text x="620" y="238" text-anchor="middle" class="tag">Java 21 · Spring Boot</text>
+  <text x="620" y="256" text-anchor="middle" class="tag">Spring Security · Web</text>
+  <text x="620" y="274" text-anchor="middle" class="tag">Data JPA · Flyway</text>
+  <text x="620" y="292" text-anchor="middle" class="tag">Validation · JUnit 5</text>
+  <text x="620" y="310" text-anchor="middle" class="tag">JWT · CSRF · RBAC</text>
+  <text x="620" y="328" text-anchor="middle" class="tag">Multi-tenant isolation</text>
+  <text x="620" y="350" text-anchor="middle" class="tag">Hosted on Railway</text>
+
+  <!-- Database -->
+  <rect x="250" y="410" width="200" height="80" class="box" fill="#3b0764" stroke="#a855f7"/>
+  <text x="350" y="444" text-anchor="middle" class="title">PostgreSQL</text>
+  <text x="350" y="466" text-anchor="middle" class="tag">Supabase · Flyway migrations</text>
+
+  <!-- AI service -->
+  <rect x="520" y="410" width="200" height="80" class="box" fill="#7c2d12" stroke="#f97316"/>
+  <text x="620" y="440" text-anchor="middle" class="title">AI Service</text>
+  <text x="620" y="460" text-anchor="middle" class="tag">/ai-service · Python</text>
+  <text x="620" y="476" text-anchor="middle" class="tag">FastAPI · Pydantic · Pytest</text>
+
+  <!-- Arrows -->
+  <line x1="180" y1="255" x2="250" y2="255" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="215" y="245" text-anchor="middle" class="label">HTTPS</text>
+
+  <line x1="450" y1="255" x2="520" y2="255" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="485" y="245" text-anchor="middle" class="label">/api/v1</text>
+  <text x="485" y="275" text-anchor="middle" class="tag">JWT + CSRF</text>
+
+  <line x1="620" y1="370" x2="620" y2="410" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="700" y="396" text-anchor="middle" class="label">Private service key</text>
+
+  <line x1="520" y1="445" x2="450" y2="445" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="485" y="435" text-anchor="middle" class="label">SQL over TLS</text>
+
+  <!-- Legend -->
+  <text x="780" y="180" class="label">Production:</text>
+  <text x="780" y="204" class="tag">Frontend → Vercel</text>
+  <text x="780" y="224" class="tag">API + AI → Railway</text>
+  <text x="780" y="244" class="tag">Database → Supabase</text>
+  <text x="780" y="274" class="label">Local:</text>
+  <text x="780" y="298" class="tag">Docker Compose</text>
+  <text x="780" y="318" class="tag">PostgreSQL 16 + Nginx</text>
+</svg>

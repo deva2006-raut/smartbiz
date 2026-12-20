@@ -1,10 +1,53 @@
 # SmartBiz — AI-Powered Business Management Platform
 
-SmartBiz is a multi-tenant business management web application for small businesses. Users can register their own account, create a business workspace, manage products and stock, bill customers, record payments and expenses, and view analytics, reports, and AI-assisted forecasts.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-smartbiz--app.vercel.app-blue)](https://smartbiz-app.vercel.app)
+[![Backend Tests](https://img.shields.io/badge/backend%20tests-78%20passed-brightgreen)](#testing)
+[![AI Tests](https://img.shields.io/badge/AI%20tests-12%20passed-brightgreen)](#testing)
+[![Frontend Tests](https://img.shields.io/badge/frontend%20tests-27%20passed-brightgreen)](#testing)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+SmartBiz is a full-stack evolution of the legacy Billing Management System into a modular, secure, AI-enabled SaaS platform. It helps small businesses manage products, stock, billing, payments, expenses, reports, and AI-assisted business insights in one place.
 
 **Live application:** https://smartbiz-app.vercel.app
 
 No shared public admin account is provided. Each new user creates their own account and workspace, and business data is isolated per tenant.
+
+---
+
+## What Problem Does SmartBiz Solve?
+
+Small businesses often track billing in spreadsheets or a single static billing page. This creates several common problems:
+
+| Problem | How SmartBiz solves it |
+| --- | --- |
+| Sales, stock, and customer data live in separate places | One connected workspace: products, inventory, customers, invoices, payments, and expenses |
+| Stock counts go wrong after sales and cancellations | An inventory ledger records opening stock, stock-in, stock-out, adjustments, sale deduction, and cancellation returns |
+| Manual invoices and reports take time | POS checkout with sequential invoices, tax calculation, and downloadable PDF invoices |
+| No clear view of profit or GST | Dashboard, analytics, and PDF/XLSX exports for sales, profit, GST, inventory, expenses, and customers |
+| Owners cannot see future demand | AI service forecasts revenue and SKU demand, flags stockout risk and low stock, and finds revenue/expense anomalies |
+| One login sees everyone's data | Multi-tenant workspaces with `OWNER`, `ADMIN`, and `STAFF` roles; data is isolated per business and staff cannot see cost prices |
+| Static frontend is hard to secure and extend | Separate React SPA, Spring Boot API, FastAPI AI service, and PostgreSQL database with JWT, CSRF, and refresh-token rotation |
+
+---
+
+## Architecture Overview
+
+![SmartBiz architecture](docs/diagrams/architecture.svg)
+
+| Layer | Directory | Stack |
+| --- | --- | --- |
+| Frontend SPA | `/frontend` | React 18, TypeScript, Vite, Tailwind CSS, React Router, Axios, Vitest |
+| Core Backend | `/backend` | Java 21 (target), Spring Boot 3.4.5, Spring Web, Data JPA, Security, Validation, Flyway, PostgreSQL, JUnit 5 |
+| AI Service | `/ai-service` | Python, FastAPI, Pydantic, Uvicorn, Pytest |
+| Local infrastructure | `/` | Docker Compose, PostgreSQL 16, Nginx |
+
+The frontend sends requests to `/api/v1`. The backend checks authentication, CSRF, roles, and tenant ownership on every request. The backend calls the AI service over a private network with a shared service key. Only the backend connects to PostgreSQL.
+
+---
+
+## Legacy Preservation Notice
+
+The original static Billing Management application (`index.html`, `style.css`, `app.js`, `auth.js`, `products.js`, `sales.js`, `bills.js`, `reports.js`) is preserved untouched on branch `backup/legacy-billing-v1` (baseline commit `34598c2`) and remains unmodified at the repository root during the Phase 1 foundation build.
 
 ---
 
