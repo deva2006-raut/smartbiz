@@ -51,23 +51,71 @@ The original static Billing Management application (`index.html`, `style.css`, `
 
 ---
 
-## Screenshots
+## Product Screenshots & Live Preview
 
-### Desktop
+All screenshots below are captured from the live SmartBiz production app at https://smartbiz-app.vercel.app. They show a demo workspace with demo business data.
 
-![SmartBiz dashboard](docs/screenshots/03-dashboard.png)
+### Dashboard
+
+<img src="docs/screenshots/03-dashboard.png" alt="SmartBiz dashboard with sales, expenses, profit, and stock summary" width="900" />
+
+The main dashboard shows total sales, net revenue, net profit, GST collected, invoice status, customers, and low-stock alerts for the selected period.
+
+### Login and Registration
 
 | Sign in | Create account |
 | --- | --- |
-| ![Sign in](docs/screenshots/01-login.png) | ![Create account](docs/screenshots/02-register.png) |
+| <img src="docs/screenshots/01-login.png" alt="SmartBiz sign in page" width="440" /> | <img src="docs/screenshots/02-register.png" alt="SmartBiz create account page" width="440" /> |
+| Users sign in with their email and password. | New users create their own account and workspace without a shared admin login. |
 
-![Products catalog](docs/screenshots/04-products.png)
+### Business Management
 
-### Mobile
+| Customers | Expenses |
+| --- | --- |
+| <img src="docs/screenshots/11-customers.png" alt="SmartBiz customers directory" width="440" /> | <img src="docs/screenshots/13-expenses.png" alt="SmartBiz expense management page" width="440" /> |
+| Add and manage customer profiles, contact details, GSTIN and state information, and purchase history. | Record operating expenses, filter by category and date, and view or cancel expense records. |
+
+### Products and Inventory
+
+<img src="docs/screenshots/04-products.png" alt="SmartBiz products catalog" width="900" />
+
+The product catalog shows SKU, barcode, price, tax rate, unit, reorder threshold, and stock status for each product.
+
+<img src="docs/screenshots/12-inventory.png" alt="SmartBiz inventory and stock ledger" width="720" />
+
+The inventory ledger tracks opening stock, stock in, stock out, adjustments, sale deduction, cancellation returns, low-stock status, and the full movement history.
+
+### Billing and POS
+
+| Sales and POS | Invoices |
+| --- | --- |
+| <img src="docs/screenshots/08-sales-pos.png" alt="SmartBiz sales and POS checkout page" width="440" /> | <img src="docs/screenshots/09-invoices.png" alt="SmartBiz bills and invoices page" width="440" /> |
+| The POS checkout builds a customer cart, calculates GST, deducts stock, and records payment at checkout. | The invoice list shows issued, paid, and cancelled invoices with balance, status, and PDF download. |
+
+<img src="docs/screenshots/10-payments.png" alt="SmartBiz payment history page" width="900" />
+
+Payment history records full and partial payments with payment method, reference code, status, and who recorded the payment.
+
+### Analytics and Reports
+
+<img src="docs/screenshots/14-reports.png" alt="SmartBiz reports and business analytics page" width="820" />
+
+Reports cover sales, profit and expenses, GST, inventory, and customer analytics. Each report can be exported as PDF or XLSX.
+
+### AI Insights
+
+<img src="docs/screenshots/15-ai-insights.png" alt="SmartBiz AI insights and forecasting page" width="900" />
+
+AI Insights shows revenue forecasts, SKU demand and stockout risk, low-stock predictions, trends, and revenue or expense anomalies. A new business shows `INSUFFICIENT_DATA` until enough sales history exists.
+
+### Mobile Responsive View
 
 | Sign in | Dashboard | Products |
 | --- | --- | --- |
-| ![Mobile sign in](docs/screenshots/05-mobile-login.png) | ![Mobile dashboard](docs/screenshots/06-mobile-dashboard.png) | ![Mobile products](docs/screenshots/07-mobile-products.png) |
+| <img src="docs/screenshots/05-mobile-login.png" alt="SmartBiz mobile sign in page" width="260" /> | <img src="docs/screenshots/06-mobile-dashboard.png" alt="SmartBiz mobile dashboard" width="260" /> | <img src="docs/screenshots/07-mobile-products.png" alt="SmartBiz mobile products page" width="260" /> |
+| Mobile sign in with a single-column form. | Mobile dashboard with stacked key metrics. | Mobile product catalog with touch-friendly cards. |
+
+The app adapts to mobile screens with a responsive navigation menu, stacked cards, and scrollable tables.
 
 ---
 
