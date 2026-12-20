@@ -38,6 +38,7 @@ smartbiz:
   security:
     csrf-cookie-secure: ${CSRF_COOKIE_SECURE:false}
     trusted-proxy-cidrs: ${TRUSTED_PROXY_CIDRS:}
+    edge-client-ip-header: ${EDGE_CLIENT_IP_HEADER:}
   jwt:
     secret: ${JWT_SECRET:}
     access-token-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}

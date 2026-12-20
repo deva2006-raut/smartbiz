@@ -12,8 +12,10 @@ import java.util.Locale;
 
 /**
  * Fixed-window rate limiter for unauthenticated auth endpoints.
- * Login failures are counted per client IP and per IP+account pair so successful logins are not penalized.
- * Counter storage is delegated to RateLimitStore so a shared store can replace the in-memory default.
+ * Login failures are counted per client IP and per account. The account counter is global and does
+ * not trust the client IP, so changing proxy IPs or forwarding headers cannot reset it. Successful
+ * logins are not penalized and reset that account's failure count. Counter storage is delegated to
+ * RateLimitStore so a shared store can replace the in-memory default.
  */
 @Component
 public class AuthRateLimiter {
@@ -75,7 +77,7 @@ public class AuthRateLimiter {
         }
         long now = System.currentTimeMillis();
         String ip = normalizeIp(clientIp);
-        String accountKey = "login:account:" + ip + ":" + hashEmail(normalizedEmail);
+        String accountKey = accountKey(normalizedEmail);
         long ipRetry = rateLimitStore.retryAfterSeconds(
                 "login:ip:" + ip,
                 loginIpMaxAttempts,
@@ -103,7 +105,7 @@ public class AuthRateLimiter {
         String ip = normalizeIp(clientIp);
         rateLimitStore.increment("login:ip:" + ip, loginIpWindowSeconds * 1000L, now);
         rateLimitStore.increment(
-                "login:account:" + ip + ":" + hashEmail(normalizedEmail),
+                accountKey(normalizedEmail),
                 loginAccountWindowSeconds * 1000L,
                 now
         );
@@ -113,7 +115,11 @@ public class AuthRateLimiter {
         if (!enabled) {
             return;
         }
-        rateLimitStore.reset("login:account:" + normalizeIp(clientIp) + ":" + hashEmail(normalizedEmail));
+        rateLimitStore.reset(accountKey(normalizedEmail));
+    }
+
+    private String accountKey(String normalizedEmail) {
+        return "login:account:" + hashEmail(normalizedEmail);
     }
 
     private String normalizeIp(String clientIp) {

@@ -109,8 +109,39 @@ class AuthRateLimitIntegrationTest {
                 .andExpect(jsonPath("$.title").value("Too Many Requests"))
                 .andExpect(jsonPath("$.retryAfterSeconds").isNumber());
 
-        // The same account is not blocked from a different client IP.
-        assertThat(login(email, "WrongPassword123!", "10.20.30.3").getResponse().getStatus()).isEqualTo(401);
+        // The account failure limit does not depend on client IP, so changing IP cannot bypass it.
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .with(request -> {
+                            request.setRemoteAddr("10.20.30.3");
+                            return request;
+                        })
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"email": "%s", "password": "Password123!"}
+                                """.formatted(email)))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().exists("Retry-After"));
+
+        // A different legitimate account from another client IP is not blocked.
+        assertThat(login(otherEmail, "Password123!", "10.20.30.3").getResponse().getStatus()).isEqualTo(200);
+    }
+
+    @Test
+    void successfulLoginResetsOnlyTheAccountFailureCounter() throws Exception {
+        String ip = "10.20.30.7";
+        String email = uniqueEmail("ratelimit.reset");
+        assertThat(register(email, ip).getResponse().getStatus()).isEqualTo(201);
+
+        for (int i = 0; i < 2; i++) {
+            assertThat(login(email, "WrongPassword123!", ip).getResponse().getStatus()).isEqualTo(401);
+        }
+        assertThat(login(email, "Password123!", ip).getResponse().getStatus()).isEqualTo(200);
+
+        // The successful login reset the account counter, so two more failures are still allowed.
+        for (int i = 0; i < 2; i++) {
+            assertThat(login(email, "WrongPassword123!", ip).getResponse().getStatus()).isEqualTo(401);
+        }
+        assertThat(login(email, "Password123!", ip).getResponse().getStatus()).isEqualTo(200);
     }
 
     @Test

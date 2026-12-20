@@ -13,28 +13,41 @@ import java.util.List;
  * Resolves the client IP used for rate limiting.
  * The original TCP peer is used by default. X-Forwarded-For is trusted only when the direct peer
  * is inside the configured trusted-proxy CIDR list; the rightmost untrusted hop is returned.
+ * For Railway public edge traffic, set edge-client-ip-header=X-Real-IP only because Railway
+ * overwrites X-Real-IP on every public edge request. Never enable that mode behind a proxy that
+ * preserves client-supplied X-Real-IP values. Other header names are rejected.
  */
 @Component
 public class ClientIpResolver {
 
-    private final List<CidrBlock> trustedProxies;
+    private static final String SUPPORTED_EDGE_HEADER = "X-Real-IP";
 
-    public ClientIpResolver(@Value("${smartbiz.security.trusted-proxy-cidrs:}") String trustedProxyCidrsRaw) {
+    private final List<CidrBlock> trustedProxies;
+    private final String edgeClientIpHeader;
+
+    public ClientIpResolver(
+            @Value("${smartbiz.security.trusted-proxy-cidrs:}") String trustedProxyCidrsRaw,
+            @Value("${smartbiz.security.edge-client-ip-header:}") String edgeClientIpHeaderRaw
+    ) {
         this.trustedProxies = parseTrustedProxies(trustedProxyCidrsRaw);
+        this.edgeClientIpHeader = parseEdgeHeader(edgeClientIpHeaderRaw);
     }
 
     public String resolve(HttpServletRequest request) {
         HttpServletRequest original = unwrap(request);
         String directIp = normalizeIp(original.getRemoteAddr());
-        if (directIp == null) {
-            return "unknown";
-        }
-        if (trustedProxies.isEmpty() || !isTrusted(directIp)) {
-            return directIp;
+        if (trustedProxies.isEmpty() || directIp == null || !isTrusted(directIp)) {
+            if (edgeClientIpHeader != null) {
+                String edgeIp = normalizeIp(original.getHeader(edgeClientIpHeader));
+                if (edgeIp != null) {
+                    return edgeIp;
+                }
+            }
+            return directIp == null ? "unknown" : directIp;
         }
         String forwardedFor = original.getHeader("X-Forwarded-For");
         if (forwardedFor == null || forwardedFor.isBlank()) {
-            return directIp;
+            return edgeHeaderOrDirectIp(original, directIp);
         }
         String fallback = directIp;
         String[] hops = forwardedFor.split(",");
@@ -49,6 +62,27 @@ public class ClientIpResolver {
             fallback = candidate;
         }
         return fallback;
+    }
+
+    private String edgeHeaderOrDirectIp(HttpServletRequest original, String directIp) {
+        if (edgeClientIpHeader != null) {
+            String edgeIp = normalizeIp(original.getHeader(edgeClientIpHeader));
+            if (edgeIp != null) {
+                return edgeIp;
+            }
+        }
+        return directIp;
+    }
+
+    private String parseEdgeHeader(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        String candidate = raw.trim();
+        if (!SUPPORTED_EDGE_HEADER.equalsIgnoreCase(candidate)) {
+            throw new IllegalArgumentException("Unsupported edge client IP header. Only X-Real-IP is supported.");
+        }
+        return SUPPORTED_EDGE_HEADER;
     }
 
     private HttpServletRequest unwrap(HttpServletRequest request) {
